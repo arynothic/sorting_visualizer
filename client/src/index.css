@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 text-slate-100 font-sans antialiased;
+    background-image: theme('backgroundImage.grid-glow');
+    background-attachment: fixed;
+  }
+
+  /* Accessible focus styles for keyboard users. */
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.cyan');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used across cards / panels. */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  .glass-soft {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-xl;
+  }
+
+  /* Gradient button. */
+  .btn-gradient {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-white
+      bg-gradient-to-r from-brand-blue via-indigo-500 to-brand-purple
+      shadow-glow transition-all duration-200
+      enabled:hover:brightness-110 enabled:hover:-translate-y-0.5
+      enabled:active:translate-y-0 enabled:active:brightness-95
+      disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-slate-200
+      bg-white/5 border border-white/10 transition-all duration-200
+      enabled:hover:bg-white/10 enabled:hover:-translate-y-0.5
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-white
+      bg-gradient-to-r from-rose-500 to-brand-red transition-all duration-200
+      enabled:hover:brightness-110 enabled:hover:-translate-y-0.5
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium
+      bg-white/5 border border-white/10 text-slate-300;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl bg-ink-700/60 border border-white/10 px-3 py-2 text-sm text-slate-100
+      placeholder:text-slate-500 transition-colors
+      focus:border-brand-blue focus:bg-ink-700;
+  }
+
+  .stat-label {
+    @apply text-[11px] uppercase tracking-wider text-slate-400 font-medium;
+  }
+
+  .stat-value {
+    @apply text-lg font-semibold text-white font-mono;
+  }
+}
+
+/* Slim, themed scrollbars. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Range slider styling for a consistent look across browsers. */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #3b82f6, #a855f7);
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  cursor: pointer;
+}

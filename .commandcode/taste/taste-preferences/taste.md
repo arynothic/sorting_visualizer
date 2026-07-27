@@ -1,0 +1,17 @@
+# Taste Preferences
+- Prefers React with Vite (not Create React App) for frontend projects. Confidence: 0.8
+- Prefers Tailwind CSS for styling. Confidence: 0.8
+- Prefers Framer Motion for animations and transitions. Confidence: 0.8
+- Prefers React Router for client-side routing. Confidence: 0.7
+- Prefers Axios for HTTP requests. Confidence: 0.7
+- Prefers Express.js with Node.js for backend APIs, using routes/controllers/data/utils separation. Confidence: 0.7
+- Prefers ES modules (`"type": "module"`) in Node.js projects. Confidence: 0.6
+- Prefers dark theme UI with glassmorphism cards, gradient buttons, and smooth animations. Confidence: 0.7
+- Values responsive, professional dashboard-style layouts. Confidence: 0.7
+- Prefers accessible UI: semantic HTML, ARIA labels, keyboard operability, focus-visible styles. Confidence: 0.7
+- Prefers modular architecture with clean folder separation (e.g., components/, pages/, hooks/, services/, utils/, assets/). Confidence: 0.8
+- Values well-commented code with clear explanatory comments (JSDoc-style where appropriate). Confidence: 0.7
+- Prefers no unnecessary dependencies — minimal, purposeful package choices. Confidence: 0.7
+- Values proper error handling (validation, centralized error middleware, graceful degradation). Confidence: 0.6
+- Expects build verification and correctness testing as part of project delivery. Confidence: 0.6
+- Expects a comprehensive README with setup instructions, API docs, and project structure. Confidence: 0.6

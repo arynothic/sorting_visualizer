@@ -1,0 +1,15 @@
+{
+  "name": "sorting-visualizer",
+  "version": "1.0.0",
+  "description": "Full-stack Sorting Algorithm Visualizer (React + Vite frontend, Express backend with in-memory storage).",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client --include=dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "npm run dev:server & npm run dev:client",
+    "build:client": "npm --prefix client run build",
+    "start:server": "npm --prefix server start"
+  },
+  "license": "MIT"
+}
