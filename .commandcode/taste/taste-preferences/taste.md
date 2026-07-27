@@ -6,12 +6,21 @@
 - Prefers Axios for HTTP requests. Confidence: 0.7
 - Prefers Express.js with Node.js for backend APIs, using routes/controllers/data/utils separation. Confidence: 0.7
 - Prefers ES modules (`"type": "module"`) in Node.js projects. Confidence: 0.6
-- Prefers dark theme UI with glassmorphism cards, gradient buttons, and smooth animations. Confidence: 0.7
+- Prefers premium, minimal, clean developer-style UI (Linear / Vercel / Raycast / shadcn/ui aesthetic): lots of whitespace, beautiful typography, subtle professional animations, no gradients everywhere, no neon colors, no flashy effects. Confidence: 0.9
 - Values responsive, professional dashboard-style layouts. Confidence: 0.7
 - Prefers accessible UI: semantic HTML, ARIA labels, keyboard operability, focus-visible styles. Confidence: 0.7
+- Prefers shadcn/ui components over raw Tailwind for UI primitives. Confidence: 0.8
+- Prefers Lucide Icons for iconography. Confidence: 0.8
+- Prefers light/dark theme support with animated switching and localStorage persistence. Confidence: 0.8
+- Prefers Inter or Geist font family for typography. Confidence: 0.7
+- Prefers glassmorphism only where necessary, not as a default surface treatment. Confidence: 0.8
+- Prefers compact buttons and minimal navigation (no sidebar, centered layout). Confidence: 0.7
+- Prefers real-time educational/live-status panels (e.g., step-by-step explanation text updating during execution). Confidence: 0.7
+- Prefers UX guardrails: disable controls during active operations, show progress percentage, loading states, and completion notifications. Confidence: 0.7
 - Prefers modular architecture with clean folder separation (e.g., components/, pages/, hooks/, services/, utils/, assets/). Confidence: 0.8
 - Values well-commented code with clear explanatory comments (JSDoc-style where appropriate). Confidence: 0.7
 - Prefers no unnecessary dependencies — minimal, purposeful package choices. Confidence: 0.7
 - Values proper error handling (validation, centralized error middleware, graceful degradation). Confidence: 0.6
 - Expects build verification and correctness testing as part of project delivery. Confidence: 0.6
 - Expects a comprehensive README with setup instructions, API docs, and project structure. Confidence: 0.6
+- Prefers the assistant to work autonomously and continuously through tasks — frustrated by unnecessary stops, especially getting stuck in plan mode requiring repeated "continue" prompts. When a direction is clear, proceed to completion. Confidence: 0.7

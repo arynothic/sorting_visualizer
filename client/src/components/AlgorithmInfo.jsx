@@ -1,103 +1,83 @@
-// Educational breakdown for the selected algorithm: description, how it
-// works, advantages, disadvantages, complexities, stability and real-world
-// applications. Data comes from ALGORITHM_INFO (see algorithms/info.js).
-export default function AlgorithmInfo({ info }) {
+import { useState } from 'react';
+import { Check, ChevronDown, X } from 'lucide-react';
+import { Badge } from './ui/badge.jsx';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from './ui/collapsible.jsx';
+import { getAlgorithmInfo } from '../algorithms/index.js';
+import { cn } from '../lib/utils.js';
+
+// Collapsible panel with the selected algorithm's complexity profile,
+// stability and a brief description.
+export default function AlgorithmInfo({ algorithmKey }) {
+  const [open, setOpen] = useState(true);
+  const info = getAlgorithmInfo(algorithmKey);
   if (!info) return null;
 
+  const rows = [
+    ['Best', info.timeComplexity.best],
+    ['Average', info.timeComplexity.average],
+    ['Worst', info.timeComplexity.worst],
+    ['Space', info.spaceComplexity],
+  ];
+
   return (
-    <section className="glass flex flex-col gap-4 p-4 sm:p-5" aria-label="About this algorithm">
-      <header>
-        <h2 className="text-lg font-bold text-white">{info.name}</h2>
-        <p className="mt-0.5 text-sm text-slate-400">{info.tagline}</p>
-      </header>
-
-      <p className="text-sm leading-relaxed text-slate-300">{info.description}</p>
-
-      {/* How it works. */}
-      <Block title="How it Works">
-        <p className="text-sm leading-relaxed text-slate-300">{info.howItWorks}</p>
-      </Block>
-
-      {/* Advantages / Disadvantages. */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Block title="Advantages" tone="good">
-          <ul className="space-y-1.5">
-            {info.advantages.map((a, i) => (
-              <li key={i} className="flex gap-2 text-sm text-slate-300">
-                <span className="mt-1 text-green-400" aria-hidden="true">+</span>
-                <span>{a}</span>
-              </li>
-            ))}
-          </ul>
-        </Block>
-        <Block title="Disadvantages" tone="bad">
-          <ul className="space-y-1.5">
-            {info.disadvantages.map((d, i) => (
-              <li key={i} className="flex gap-2 text-sm text-slate-300">
-                <span className="mt-1 text-rose-400" aria-hidden="true">−</span>
-                <span>{d}</span>
-              </li>
-            ))}
-          </ul>
-        </Block>
-      </div>
-
-      {/* Complexity grid. */}
-      <Block title="Complexity">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <ComplexityCell label="Best" value={info.timeComplexity.best} />
-          <ComplexityCell label="Average" value={info.timeComplexity.average} />
-          <ComplexityCell label="Worst" value={info.timeComplexity.worst} />
-          <ComplexityCell label="Space" value={info.spaceComplexity} />
-        </div>
-      </Block>
-
-      {/* Stability + applications. */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Block title="Stability">
-          <span
-            className={`chip ${info.stable ? 'text-green-300' : 'text-rose-300'}`}
+    <Card className="h-full">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CardHeader className="flex-row items-center justify-between space-y-0">
+          <div className="flex items-center gap-2">
+            <CardTitle>{info.name}</CardTitle>
+            <Badge variant={info.stable ? 'success' : 'muted'}>
+              {info.stable ? (
+                <Check className="h-3 w-3" />
+              ) : (
+                <X className="h-3 w-3" />
+              )}
+              {info.stable ? 'Stable' : 'Unstable'}
+            </Badge>
+          </div>
+          <CollapsibleTrigger
+            aria-label={open ? 'Collapse algorithm details' : 'Expand algorithm details'}
+            className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
           >
-            {info.stable ? 'Stable' : 'Unstable'}
-          </span>
-        </Block>
-        <Block title="Real-world Applications">
-          <ul className="space-y-1.5">
-            {info.applications.map((app, i) => (
-              <li key={i} className="flex gap-2 text-sm text-slate-300">
-                <span className="mt-1 text-brand-cyan" aria-hidden="true">▸</span>
-                <span>{app}</span>
-              </li>
-            ))}
-          </ul>
-        </Block>
-      </div>
-    </section>
-  );
-}
+            <ChevronDown
+              className={cn('h-4 w-4 transition-transform duration-200', open && 'rotate-180')}
+            />
+          </CollapsibleTrigger>
+        </CardHeader>
 
-function Block({ title, children, tone }) {
-  const toneClass =
-    tone === 'good'
-      ? 'border-green-500/20'
-      : tone === 'bad'
-        ? 'border-rose-500/20'
-        : 'border-white/10';
-  return (
-    <div className={`rounded-xl border ${toneClass} bg-white/[0.02] p-3`}>
-      <h3 className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
-        {title}
-      </h3>
-      {children}
-    </div>
-  );
-}
+        <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
+          <CardContent className="flex flex-col gap-4">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {info.description}
+            </p>
 
-function ComplexityCell({ label, value }) {
-  return (
-    <div className="rounded-lg bg-ink-700/50 p-2.5 text-center">
-      <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
-      <div className="font-mono text-sm font-semibold text-white">{value}</div>
-    </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {rows.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-lg border border-border bg-background px-3 py-2"
+                >
+                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                    {label}
+                  </div>
+                  <div className="mt-0.5 font-mono text-xs font-medium tabular-nums">
+                    {value}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              <span className="font-medium text-foreground">How it works: </span>
+              {info.howItWorks}
+            </p>
+          </CardContent>
+        </CollapsibleContent>
+      </Collapsible>
+    </Card>
   );
 }

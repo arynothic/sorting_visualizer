@@ -1,79 +1,48 @@
 import { motion } from 'framer-motion';
 import Bar from './Bar.jsx';
-import { speedToTransitionDuration } from '../utils/constants.js';
+import {
+  DEFAULT_COLOR,
+  MAX_VALUE,
+  ROLE_COLORS,
+  speedToTransitionDuration,
+} from '../utils/constants.js';
 
-// The animated bar-chart visualizer.
+// Hero bar chart. Renders the current step's array as evenly spaced,
+// rounded bars; Framer Motion animates height + colour per step.
 //
-// Renders the array snapshot contained in `step`. Each bar's colour comes
-// from `step.highlights[index]` (a role string) so the colour scheme required
-// by the spec (blue/yellow/red/green/purple/cyan) is driven entirely by the
-// algorithm's recorded steps.
-//
-// An aria-live region announces the current step description so the
-// visualisation remains meaningful for screen-reader users.
-export default function Visualizer({ step, speed, className = '' }) {
-  const array = step?.array ?? [];
-  const highlights = step?.highlights ?? {};
-  const description = step?.description ?? '';
-  const transitionDuration = speedToTransitionDuration(speed);
-  const maxValue = array.length ? Math.max(...array) : 1;
-  const showLabels = array.length > 0 && array.length <= 25;
+// Completion wave: when `isDone`, every bar is swept to the sorted green
+// with a staggered transitionDelay (index * 18ms), producing a
+// left-to-right wave before the toast fires.
+export default function Visualizer({ step, isDone, speed }) {
+  const values = step ? step.array : [];
+  const highlights = step ? step.highlights : {};
+  const duration = speedToTransitionDuration(speed);
 
   return (
-    <section
-      className={`glass flex flex-col p-4 sm:p-5 ${className}`}
+    <motion.section
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
       aria-label="Sorting visualization"
+      className="flex h-64 w-full items-end gap-[2px] overflow-hidden rounded-xl border border-border bg-card p-4 sm:h-96"
     >
-      {/* Live description (announced to assistive tech). */}
-      <div className="mb-3 flex min-h-[24px] items-center">
-        <p className="text-sm text-slate-300" aria-live="polite">
-          {description || 'Press Start to begin sorting.'}
-        </p>
-      </div>
-
-      {array.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="flex h-[360px] w-full items-center justify-center text-slate-500 sm:h-[440px] lg:h-[480px]"
-        >
-          Generate an array to begin.
-        </motion.div>
-      ) : (
-        <>
-          {/* Bar area. */}
-          <div
-            className="flex h-[360px] w-full items-end gap-[2px] sm:h-[440px] lg:h-[480px]"
-            role="img"
-            aria-label={`Array of ${array.length} values being sorted.`}
-          >
-            {array.map((value, index) => (
-              <Bar
-                key={index}
-                index={index}
-                value={value}
-                maxValue={maxValue}
-                role={highlights[index]}
-                transitionDuration={transitionDuration}
-              />
-            ))}
-          </div>
-
-          {/* Numeric labels (only for small arrays). */}
-          {showLabels && (
-            <div className="mt-1 flex gap-[2px]">
-              {array.map((value, index) => (
-                <div
-                  key={index}
-                  className="min-w-0 flex-1 truncate text-center font-mono text-[9px] leading-none text-slate-500"
-                >
-                  {value}
-                </div>
-              ))}
-            </div>
-          )}
-        </>
-      )}
-    </section>
+      {values.map((value, index) => {
+        const role = highlights[index];
+        const color = isDone
+          ? ROLE_COLORS.sorted
+          : role
+            ? ROLE_COLORS[role]
+            : DEFAULT_COLOR;
+        return (
+          <Bar
+            key={index}
+            heightPct={(value / MAX_VALUE) * 100}
+            color={color}
+            duration={duration}
+            delay={isDone ? index * 0.018 : 0}
+          />
+        );
+      })}
+    </motion.section>
   );
 }

@@ -1,106 +1,93 @@
-# Sorting Algorithm Visualizer
+# Sortium — Sorting Algorithm Visualizer
 
-An interactive, full-stack **Sorting Algorithm Visualizer** built with **React +
-Vite** on the frontend and **Express** on the backend. Watch Bubble, Insertion,
-Merge and Quick Sort run step-by-step with smooth, adjustable animations, read
-an educational breakdown of each algorithm, and race two algorithms
-side-by-side in comparison mode.
+**Sortium** is a premium, single-page **Sorting Algorithm Visualizer** built
+with **React + Vite**. Watch 8 sorting algorithms run step-by-step with smooth,
+adjustable animations, follow a live natural-language explanation of every
+move, and study each algorithm's C++ implementation — all in a clean
+Light/Dark UI inspired by Linear and Vercel.
 
-> **No database.** All backend data lives in server memory (JavaScript arrays)
-> and resets when the server restarts — exactly as specified.
+> **No backend.** Pure client-side SPA — everything runs in the browser.
 
 ---
 
 ## ✨ Features
 
-- **Four animated algorithms** — Bubble, Insertion, Merge, Quick Sort — with
-  step-by-step comparisons, swaps, recursive splits and merges.
+- **Eight animated algorithms** — Bubble, Selection, Insertion, Merge, Quick,
+  Heap, Shell and Radix Sort — with step-by-step comparisons, swaps, pivots
+  and digit-bucket passes.
+- **Live explanation panel** — the algorithm narrates what it's doing in plain
+  English ("Swapping because 15 > 12"), newest steps on top.
 - **Full playback controls** — Start, Pause, Resume, Reset, plus a live
-  progress bar and step counter.
-- **Adjustable visualization** — array-size slider (10–150) and animation-speed
-  slider (1–100).
-- **Custom arrays** — type your own numbers, apply them, and save/load them via
-  the backend.
-- **Real-time statistics** — comparisons, swaps, current step, execution time,
-  array size, selected algorithm, and best/average/worst-case + space
-  complexity.
-- **Educational section** — description, how-it-works, advantages,
-  disadvantages, complexities, stability, real-world applications, **and live
-  pseudocode with the currently executing line highlighted**.
-- **Comparison mode** — run two algorithms on the identical array side-by-side
-  and view a summary of execution time, comparisons and swaps.
-- **History** — every completed run is logged to the backend and viewable on a
-  dedicated page.
-- **Polished UI** — dark theme, glassmorphism cards, gradient buttons, Framer
-  Motion transitions, fully responsive and accessible.
+  progress bar and elapsed-time timer.
+- **Adjustable visualization** — array-size slider (10–150) and
+  animation-speed slider (1–100) that applies live while sorting.
+- **Real-time statistics** — comparisons, swaps, execution time, array size,
+  status and progress %.
+- **Educational panels** — collapsible complexity/stability breakdown and the
+  **C++ implementation** with a copy-to-clipboard button.
+- **Completion wave** — a green sweep rolls left-to-right when sorting
+  finishes, followed by a toast notification.
+- **Sound effects** — soft Web Audio blips on swaps and a completion arpeggio.
+  **Muted by default**; toggle in the Controls card.
+- **Light & Dark themes** — animated sun/moon toggle, persists across reloads,
+  respects your OS preference on first visit.
+- **Polished UI** — shadcn/ui components, Framer Motion transitions, fully
+  responsive and accessible.
 
 ---
 
 ## 🎨 Colour Scheme
 
-| Colour  | Meaning              |
-| ------- | -------------------- |
-| Blue    | Default bar          |
-| Yellow  | Comparing            |
-| Red     | Swapping             |
-| Green   | Sorted               |
-| Purple  | Quick Sort pivot     |
-| Cyan    | Merge operation      |
+| Colour  | Meaning          |
+| ------- | ---------------- |
+| Gray    | Default bar      |
+| Blue    | Comparing        |
+| Red     | Swapping         |
+| Green   | Sorted           |
+| Indigo  | Quick Sort pivot |
 
 ---
 
 ## 🧰 Tech Stack
 
-**Frontend**
-
-- React 18 (Vite)
-- Tailwind CSS
-- React Router
-- Framer Motion
-- Axios
-
-**Backend**
-
-- Node.js + Express
-- `cors`
-- In-memory storage (plain JavaScript arrays — no MongoDB, no database)
+- **React 18** (Vite)
+- **Tailwind CSS** + CSS-variable design tokens
+- **shadcn/ui** (Radix primitives, JS flavour)
+- **Framer Motion**
+- **Lucide** icons
+- **Web Audio API** (no audio files)
 
 ---
 
 ## 📁 Folder Structure
 
 ```
-sorting-visualizer/
-├── package.json            # root convenience scripts
+sortium/
+├── package.json            # root metadata
 ├── README.md
 │
-├── client/                 # React + Vite frontend
-│   ├── index.html
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   ├── package.json
-│   └── src/
-│       ├── algorithms/     # bubbleSort, insertionSort, mergeSort, quickSort,
-│       │                   # recorder (step engine), info (education/pseudocode)
-│       ├── components/      # Visualizer, Bar, ControlPanel, PlaybackControls,
-│       │                   # StatisticsPanel, EducationalSection, Pseudocode,
-│       │                   # AlgorithmInfo, ColorLegend, Navbar
-│       ├── pages/          # Home, Compare, History
-│       ├── hooks/          # useSortAnimation (pause/resume/reset engine)
-│       ├── services/       # api.js (axios client)
-│       ├── utils/          # constants, generateArray
-│       ├── assets/         # logo.svg
-│       └── App.jsx
-│
-└── server/                 # Express backend (in-memory storage)
-    ├── server.js
+└── client/                 # React + Vite frontend (the whole app)
+    ├── index.html
+    ├── vite.config.js
+    ├── tailwind.config.js
+    ├── components.json     # shadcn config
     ├── package.json
-    ├── routes/             # history.js, customArrays.js
-    ├── controllers/        # historyController, customArraysController
-    ├── data/               # store.js (in-memory arrays)
-    └── utils/              # validate.js
+    └── src/
+        ├── algorithms/     # 8 algorithm step generators + recorder engine
+        │                   # + info.js (metadata & C++ sources)
+        ├── components/     # Navbar, Visualizer, Bar, ControlsCard, StatsCard,
+        │                   # AlgorithmInfo, CppViewer, ExplanationPanel,
+        │                   # CompletionToast, ThemeToggle, SoundToggle
+        ├── components/ui/  # shadcn primitives (Button, Card, Select, Slider, …)
+        ├── context/        # ThemeProvider (light/dark)
+        ├── hooks/          # useSortAnimation, useElapsedTimer, useSound
+        ├── lib/            # cn() helper
+        ├── utils/          # constants, generateArray
+        └── App.jsx         # single-page layout
 ```
+
+> **Note:** a legacy `server/` folder (old Express backend) still exists on
+> disk but is unused — Sortium is fully client-side.
 
 ---
 
@@ -111,109 +98,36 @@ sorting-visualizer/
 - **Node.js 18+** (Node 20+ recommended)
 - **npm**
 
-### 1. Install dependencies
-
-From the project root:
-
-```bash
-npm run install:all
-```
-
-Or manually:
-
-```bash
-cd server  && npm install
-cd ../client && npm install
-```
-
-> If your environment has `NODE_ENV=production` set, npm may skip dev
-> dependencies (Vite, Tailwind…). Install the client with
-> `npm install --include=dev` if `vite` is missing.
-
-### 2. Start the backend
-
-```bash
-cd server
-npm run dev      # node --watch server.js  (auto-restarts on changes)
-# or: npm start
-```
-
-The API runs on **http://localhost:5000**.
-
-### 2. Start the frontend (in a second terminal)
+### Install & start
 
 ```bash
 cd client
+npm install
 npm run dev
 ```
 
-The app runs on **http://localhost:5173** and proxies `/api` to the backend.
-
-> **Tip:** from the project root, `npm run dev` starts both at once on
-> Unix-like systems.
-
 Open **http://localhost:5173** and start sorting.
+
+### Production build
+
+```bash
+cd client
+npm run build     # outputs to client/dist
+npm run preview   # serve the production build locally
+```
 
 ---
 
 ## 🎮 Usage
 
 1. Pick an **algorithm** from the selector.
-2. Adjust **array size** (10–150) and **animation speed**.
-3. Click **Generate New Array**, or enter a **Custom Array** and Apply.
+2. Adjust **array size** (10–150) and **speed** (1–100).
+3. Click **Generate** for a fresh random array.
 4. Press **Start**. Use **Pause / Resume / Reset** as needed.
-5. Watch the bars change colour and the **pseudocode** line track each step.
-6. Read the **statistics** and **educational** panels.
-7. Visit **Compare** to race two algorithms on the same array.
-8. Visit **History** to review past runs (stored in server memory).
-
----
-
-## 🔌 REST API
-
-All endpoints are under `/api`. No authentication. Data is in-memory and clears
-on server restart.
-
-### Sort history
-
-| Method   | Endpoint        | Description                  |
-| -------- | --------------- | ---------------------------- |
-| `GET`    | `/api/history`  | List past runs (newest first)|
-| `POST`   | `/api/history`  | Record a completed run       |
-| `DELETE` | `/api/history`  | Clear all history            |
-
-**POST `/api/history` body**
-
-```json
-{
-  "algorithm": "Quick Sort",
-  "arraySize": 50,
-  "comparisons": 226,
-  "swaps": 107,
-  "executionTimeMs": 1.27
-}
-```
-
-### Custom arrays
-
-| Method   | Endpoint                | Description                  |
-| -------- | ----------------------- | ---------------------------- |
-| `GET`    | `/api/custom-arrays`    | List saved arrays            |
-| `POST`   | `/api/custom-arrays`    | Save a new array             |
-| `DELETE` | `/api/custom-arrays`    | Clear all saved arrays       |
-| `DELETE` | `/api/custom-arrays/:id`| Delete one saved array       |
-
-**POST `/api/custom-arrays` body**
-
-```json
-{ "name": "demo", "values": [50, 20, 80, 10, 40, 60, 30, 90, 100, 5] }
-```
-
-Validation: `values` must contain 10–150 numbers, each between 5 and 500.
-
-### Health check
-
-`GET /api/health` → `{ "status": "ok", ... }`
+5. Watch the bars change colour and follow the **explanation panel**.
+6. Check the **statistics** card for live comparisons, swaps and progress.
+7. Expand the **algorithm panel** for complexities, and copy the **C++ code**.
+8. Toggle 🌙 for light/dark and 🔊 for sound effects.
 
 ---
 
@@ -222,55 +136,63 @@ Validation: `values` must contain 10–150 numbers, each between 5 and 500.
 | Algorithm      | Best        | Average     | Worst       | Space    | Stable |
 | -------------- | ----------- | ----------- | ----------- | -------- | ------ |
 | Bubble Sort    | O(n)        | O(n²)       | O(n²)       | O(1)     | ✅     |
+| Selection Sort | O(n²)       | O(n²)       | O(n²)       | O(1)     | ❌     |
 | Insertion Sort | O(n)        | O(n²)       | O(n²)       | O(1)     | ✅     |
 | Merge Sort     | O(n log n)  | O(n log n)  | O(n log n)  | O(n)     | ✅     |
 | Quick Sort     | O(n log n)  | O(n log n)  | O(n²)       | O(log n) | ❌     |
+| Heap Sort      | O(n log n)  | O(n log n)  | O(n log n)  | O(1)     | ❌     |
+| Shell Sort     | O(n log n)  | O(n^1.25)   | O(n²)       | O(1)     | ❌     |
+| Radix Sort     | O(n·d)      | O(n·d)      | O(n·d)      | O(n + k) | ✅     |
+
+> Radix Sort is non-comparison-based — its comparisons counter stays 0 by
+> design; the explanation panel narrates digit/bucket passes instead.
 
 ---
 
 ## 🏗️ How the Animation Works
 
-1. Each algorithm is implemented as a **step generator**. As it sorts a copy of
-   the array it pushes a **snapshot** per meaningful operation (compare, swap,
-   pivot pick, merge write, "now sorted") containing the full array state, the
-   set of highlighted indices + their roles, and the pseudocode line to
-   highlight.
+1. Each algorithm is implemented as a **step generator**. As it sorts a copy
+   of the array it pushes a **snapshot** per meaningful operation (compare,
+   swap, pivot pick, "now sorted") containing the full array state, the set of
+   highlighted indices + their roles, live counters, and a natural-language
+   description.
 2. The `useSortAnimation` hook plays these snapshots back by index using an
    `async` loop with `await sleep(delay)`, where `delay` is derived from the
    speed slider. This makes **pause / resume / reset** trivial and robust.
-3. A **run token** cancels any in-flight loop when a new run starts or the array
-   changes, so two loops can never race. Pause uses a "resume promise" that
-   `resume()` resolves.
+3. A **run token** cancels any in-flight loop when a new run starts or the
+   array changes, so two loops can never race. Pause uses a "resume promise"
+   that `resume()` resolves.
 4. Framer Motion animates each bar's height and colour; because most bars are
-   unchanged between steps, only the few that change actually animate — keeping
-   150-bar visualizations smooth.
+   unchanged between steps (and `Bar` is memoised), only the few that change
+   actually animate — keeping 150-bar visualizations smooth.
+5. When the run finishes, each bar sweeps to green with a staggered delay
+   (`index × 18ms`), producing the left-to-right **completion wave**.
 
 **Execution time** measures the algorithm's actual compute cost (step
-generation), independent of animation speed, so it stays meaningful for
-comparisons.
+generation), independent of animation speed. The **elapsed** timer measures
+wall-clock viewing time and freezes on pause.
 
 ---
 
 ## ♿ Accessibility
 
 - Semantic HTML, labelled controls, and `:focus-visible` outlines.
-- `aria-live` region announces the current step description.
+- Explanation panel uses `aria-live="polite"` to announce each step.
 - Progress bar exposed via `role="progressbar"`.
-- Keyboard-operable sliders, buttons and selects.
+- Keyboard-operable sliders, select, switches and buttons (Radix primitives).
 
 ---
 
 ## 📝 Notes
 
-- The backend stores data in memory only; restarting `node server.js` clears
-  history and saved arrays.
-- The frontend degrades gracefully if the backend is unreachable — sorting and
-  visualization work fully offline; only history/custom-array sync is affected.
-- No external database, no authentication, no unnecessary dependencies.
+- Theme choice persists in `localStorage` (`sv-theme`); falls back to your OS
+  preference on first visit.
+- Sound mute state persists in `localStorage` (`sv-muted`) and is **muted by
+  default**.
+- No backend, no database, no authentication, no unnecessary dependencies.
 
 ---
 
 ## 📄 License
 
 MIT
-# sorting_visualizer

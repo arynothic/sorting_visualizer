@@ -4,38 +4,23 @@ import { HIGHLIGHT_ROLES } from './recorder.js';
 //
 // Recursively splits the array in half, sorts each half, then merges the two
 // sorted halves back together. The merge step is where values actually move.
-//
-// Pseudocode line numbers (kept in sync with info.js):
-//   0  function mergeSort(arr, l, r):
-//   1    if l < r:
-//   2      m = floor((l + r) / 2)
-//   3      mergeSort(arr, l, m)
-//   4      mergeSort(arr, m+1, r)
-//   5      merge(arr, l, m, r)
-//   6
-//   7  function merge(arr, l, m, r):
-//   8    copy arr[l..m] to L, arr[m+1..r] to R
-//   9    i = 0; j = 0; k = l
-//   10   while i < len(L) and j < len(R):
-//   11     if L[i] <= R[j]:
-//   12       arr[k] = L[i]; i++
-//   13     else:
-//   14       arr[k] = R[j]; j++
-//   15     k++
-//   16   copy any remaining elements
+// Uses compare (blue) for active write position and sorted (green) once a
+// range finishes — staying minimal per the redesign (no cyan merge role).
 export default function mergeSort(rec) {
   const arr = rec.arr;
   const n = arr.length;
 
-  rec.snapshot({}, 0, 'Start Merge Sort.');
+  rec.snapshot({}, -1, `Merge Sort: dividing and merging ${n} elements.`);
 
   function merge(l, m, r) {
     const left = arr.slice(l, m + 1);
     const right = arr.slice(m + 1, r + 1);
 
-    rec.snapshot({ [l]: HIGHLIGHT_ROLES.MERGE, [r]: HIGHLIGHT_ROLES.MERGE }, 7, `Merge range [${l}..${r}].`);
-    rec.snapshot({}, 8, `Copy left half (${left.length} el) and right half (${right.length} el).`);
-    rec.snapshot({}, 9, `i = 0, j = 0, k = ${l}.`);
+    rec.snapshot(
+      { [l]: HIGHLIGHT_ROLES.COMPARE, [r]: HIGHLIGHT_ROLES.COMPARE },
+      -1,
+      `Merging left and right halves over [${l}..${r}].`,
+    );
 
     let i = 0;
     let j = 0;
@@ -44,37 +29,33 @@ export default function mergeSort(rec) {
     while (i < left.length && j < right.length) {
       rec.compare();
       rec.snapshot(
-        { [k]: HIGHLIGHT_ROLES.COMPARING },
-        10,
-        `Compare L[${i}] = ${left[i]} and R[${j}] = ${right[j]}.`,
+        { [k]: HIGHLIGHT_ROLES.COMPARE },
+        -1,
+        `Comparing left ${left[i]} and right ${right[j]}.`,
       );
 
       if (left[i] <= right[j]) {
-        rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 11, `L[${i}] = ${left[i]} <= R[${j}] = ${right[j]}.`);
-        rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 12, `arr[${k}] = ${left[i]}; i++.`);
         arr[k] = left[i];
+        rec.snapshot({ [k]: HIGHLIGHT_ROLES.SWAP }, -1, `Placing ${left[i]} from the left half.`);
         i += 1;
       } else {
-        rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 13, `L[${i}] = ${left[i]} > R[${j}] = ${right[j]}.`);
-        rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 14, `arr[${k}] = ${right[j]}; j++.`);
         arr[k] = right[j];
         rec.swap();
+        rec.snapshot({ [k]: HIGHLIGHT_ROLES.SWAP }, -1, `Placing ${right[j]} from the right half.`);
         j += 1;
       }
-      rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 15, `k = ${k + 1}.`);
       k += 1;
     }
 
-    // Copy any remaining elements (only one of these loops runs).
     while (i < left.length) {
       arr[k] = left[i];
-      rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 16, `Copy remaining L[${i}] = ${left[i]} → arr[${k}].`);
+      rec.snapshot({ [k]: HIGHLIGHT_ROLES.SWAP }, -1, `Copying remaining ${left[i]} from the left half.`);
       i += 1;
       k += 1;
     }
     while (j < right.length) {
       arr[k] = right[j];
-      rec.snapshot({ [k]: HIGHLIGHT_ROLES.MERGE }, 16, `Copy remaining R[${j}] = ${right[j]} → arr[${k}].`);
+      rec.snapshot({ [k]: HIGHLIGHT_ROLES.SWAP }, -1, `Copying remaining ${right[j]} from the right half.`);
       j += 1;
       k += 1;
     }
@@ -83,17 +64,17 @@ export default function mergeSort(rec) {
   function mergeSortRec(l, r) {
     if (l < r) {
       const m = Math.floor((l + r) / 2);
-      rec.snapshot({}, 1, `Range [${l}..${r}]: l < r.`);
-      rec.snapshot({}, 2, `m = floor((${l} + ${r}) / 2) = ${m}.`);
-      rec.snapshot({}, 3, `Recurse left: mergeSort(${l}, ${m}).`);
+      rec.snapshot(
+        { [l]: HIGHLIGHT_ROLES.COMPARE, [m]: HIGHLIGHT_ROLES.COMPARE, [r]: HIGHLIGHT_ROLES.COMPARE },
+        -1,
+        `Splitting [${l}..${r}] at midpoint ${m}.`,
+      );
       mergeSortRec(l, m);
-      rec.snapshot({}, 4, `Recurse right: mergeSort(${m + 1}, ${r}).`);
       mergeSortRec(m + 1, r);
-      rec.snapshot({}, 5, `merge(${l}, ${m}, ${r}).`);
       merge(l, m, r);
     }
   }
 
   mergeSortRec(0, n - 1);
-  rec.finish(5, 'Merge Sort complete.');
+  rec.finish('Merge Sort complete.');
 }

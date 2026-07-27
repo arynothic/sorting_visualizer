@@ -2,7 +2,7 @@
 //
 // Each algorithm mutates a working copy of the input array and calls
 // `snapshot()` whenever something visually meaningful happens (a comparison,
-// a swap, a pivot choice, a merge write, a "this index is now sorted" event).
+// a swap, a pivot choice, a "this index is now sorted" event).
 //
 // The recorder stores a full snapshot of the array at every step together
 // with the set of indices that should be highlighted and why. This makes the
@@ -10,19 +10,18 @@
 // index. Snapshots are cheap to create (arrays are small, max 150 elements)
 // and make pause / resume / reset completely robust.
 //
-// Highlight roles map 1:1 to the colour scheme required by the spec:
-//   comparing  -> yellow
-//   swapping   -> red
-//   sorted     -> green
-//   pivot      -> purple  (Quick Sort)
-//   merge      -> cyan    (Merge Sort)
+// Highlight roles map to the redesign colour scheme:
+//   compare  -> blue   (accent #3B82F6)
+//   swap     -> red    (#EF4444)
+//   sorted   -> green  (#22C55E)
+//   pivot    -> indigo (#6366F1)  — Quick Sort only, one bar at a time
+// Default (no highlight) bars render gray.
 
 export const HIGHLIGHT_ROLES = {
-  COMPARING: 'comparing',
-  SWAPPING: 'swapping',
+  COMPARE: 'compare',
+  SWAP: 'swap',
   SORTED: 'sorted',
   PIVOT: 'pivot',
-  MERGE: 'merge',
 };
 
 /**
@@ -40,8 +39,8 @@ export function createRecorder(input) {
   /**
    * Push a snapshot of the current state.
    * @param {Object} extraHighlights - { [index]: role } for this step's transient highlights
-   * @param {number} line - pseudocode line to highlight (0-indexed, -1 for none)
-   * @param {string} description - human readable description of this step
+   * @param {number} line - (reserved) line index, unused after redesign
+   * @param {string} description - natural-language narration for the explanation panel
    */
   function snapshot(extraHighlights, line, description) {
     const highlights = {};
@@ -63,17 +62,14 @@ export function createRecorder(input) {
   }
 
   return {
-    // Direct reference for the algorithm to mutate.
     arr: working,
 
-    // Snapshot + state helpers.
     snapshot,
     markSorted: (...indices) => indices.forEach((i) => sorted.add(i)),
     setAllSorted: () => {
       for (let i = 0; i < working.length; i++) sorted.add(i);
     },
 
-    // Counters.
     compare: () => {
       comparisons += 1;
       return comparisons;
@@ -83,13 +79,11 @@ export function createRecorder(input) {
       return swaps;
     },
 
-    // Finalise: mark everything sorted and push a closing snapshot.
-    finish(line, description = 'Array fully sorted.') {
+    finish(description = 'Sorting complete. Array is fully sorted.') {
       this.setAllSorted();
-      snapshot({}, line, description);
+      snapshot({}, -1, description);
     },
 
-    // Accessors used by the algorithm wrappers.
     getSteps: () => steps,
     getStats: () => ({ comparisons, swaps }),
   };

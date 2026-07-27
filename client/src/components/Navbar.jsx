@@ -1,37 +1,33 @@
-import { NavLink, Link } from 'react-router-dom';
-import logo from '../assets/logo.svg';
+import { BarChart3, Github } from 'lucide-react';
+import ThemeToggle from './ThemeToggle.jsx';
+import { Button } from './ui/button.jsx';
 
-// Top navigation bar. Uses NavLink for accessible active-link styling.
+const GITHUB_URL = 'https://github.com/arynothic/sorting_visualizer';
+
 export default function Navbar() {
-  const linkClass = ({ isActive }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-      isActive
-        ? 'bg-white/10 text-white'
-        : 'text-slate-300 hover:bg-white/5 hover:text-white'
-    }`;
-
   return (
-    <header className="sticky top-0 z-20 border-b border-white/10 bg-ink-900/70 backdrop-blur-xl">
-      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5">
-          <img src={logo} alt="" className="h-8 w-8" />
-          <span className="text-base font-bold tracking-tight text-white">
-            Sorting<span className="text-brand-blue">Visualizer</span>
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur">
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="flex items-center gap-2">
+          <BarChart3 className="h-5 w-5 text-primary" />
+          <span className="text-sm font-semibold tracking-tight">Sortium</span>
+        </div>
 
         <div className="flex items-center gap-1">
-          <NavLink to="/" end className={linkClass}>
-            Visualizer
-          </NavLink>
-          <NavLink to="/compare" className={linkClass}>
-            Compare
-          </NavLink>
-          <NavLink to="/history" className={linkClass}>
-            History
-          </NavLink>
+          <Button variant="ghost" size="icon" asChild>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View source on GitHub"
+              title="View source on GitHub"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          </Button>
+          <ThemeToggle />
         </div>
-      </nav>
+      </div>
     </header>
   );
 }
