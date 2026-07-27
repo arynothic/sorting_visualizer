@@ -41,8 +41,12 @@ export function createRecorder(input) {
    * @param {Object} extraHighlights - { [index]: role } for this step's transient highlights
    * @param {number} line - (reserved) line index, unused after redesign
    * @param {string} description - natural-language narration for the explanation panel
+   * @param {Object} [meta] - optional visual context:
+   *   - range: [from, to] — active subarray; bars outside are dimmed
+   *   - markers: { [index]: 'wall' | 'split' } — pointer ticks / half divider
+   *   - buckets: { active: number|null, counts: number[10] } — radix bucket strip
    */
-  function snapshot(extraHighlights, line, description) {
+  function snapshot(extraHighlights, line, description, meta = {}) {
     const highlights = {};
     // Sorted indices persist across steps (they stay green).
     sorted.forEach((i) => {
@@ -58,6 +62,7 @@ export function createRecorder(input) {
       description,
       comparisons,
       swaps,
+      meta,
     });
   }
 

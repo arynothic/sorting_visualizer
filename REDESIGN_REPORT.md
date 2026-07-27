@@ -155,6 +155,27 @@ Run: `cd client && npm run dev` → http://localhost:5173
 
 ---
 
+## 7b. Follow-up: structural visualization for Merge / Quick / Radix (2026-07-28)
+
+User feedback: bubble/selection/insertion visualized well, but merge, quick
+and radix hid their structure in a plain bar chart. Fixes implemented:
+
+- **Recorder** — `snapshot()` accepts optional `meta`:
+  `range: [from,to]`, `markers: { [index]: 'wall'|'split' }`,
+  `buckets: { active, counts[10] }`.
+- **A. Range dimming (Merge + Quick)** — bars outside the active subarray
+  render at 22% opacity; sorted bars stay bright so progress remains visible.
+- **B. Bucket strip (Radix)** — new `BucketStrip` component: 10 digit cells
+  under the chart, active bucket highlights, counts tick up during
+  distribution and drain during collection; hidden between passes.
+- **C. Pointer markers** — Quick Sort: caret under the wall pointer `i`
+  (≤ pivot boundary); Merge Sort: hairline at midpoint separating halves.
+- Files touched: `recorder.js`, `mergeSort.js`, `quickSort.js`,
+  `radixSort.js`, `Visualizer.jsx`, `Bar.jsx`, + new `BucketStrip.jsx`.
+- Verified: correctness test extended with meta invariants (range bounds,
+  marker kinds/bounds, bucket count sums ≤ n, structural metadata present for
+  merge/quick/radix) — ALL TESTS PASSED; `npm run build` passes.
+
 ## 8. Key Decisions
 
 - Recorder-based snapshot engine kept (proven correct at 150 bars with
